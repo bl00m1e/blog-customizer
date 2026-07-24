@@ -7,7 +7,7 @@ import { Select } from 'src/ui/select';
 import { RadioGroup } from 'src/ui/radio-group';
 import { Separator } from 'src/ui/separator';
 import { Text } from 'src/ui/text';
-import { useOutsideClickClose } from 'src/ui/select/hooks/useOutsideClickClose';
+import { useOutsideClickClose } from './hooks/useOutsideClickClose';
 
 import {
 	ArticleStateType,
@@ -31,19 +31,18 @@ export const ArticleParamsForm = ({
 	articleState,
 	setArticleState,
 }: ArticleParamsFormProps) => {
-	const [isOpen, setIsOpen] = useState(false);
+	const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 	const [formState, setFormState] = useState<ArticleStateType>(articleState);
-	const rootRef = useRef<HTMLDivElement>(null);
+	const sidebarRef = useRef<HTMLDivElement>(null);
 
 	useOutsideClickClose({
-		isOpen,
-		rootRef,
-		onClose: () => setIsOpen(false),
-		onChange: setIsOpen,
+		isOpen: isSidebarOpen,
+		rootRef: sidebarRef,
+		onChange: setIsSidebarOpen,
 	});
 
 	const handleArrowButtonClick = () => {
-		setIsOpen((isOpen) => !isOpen);
+		setIsSidebarOpen((isSidebarOpen) => !isSidebarOpen);
 	};
 
 	const handleFormStateChange =
@@ -62,11 +61,11 @@ export const ArticleParamsForm = ({
 	};
 
 	return (
-		<div ref={rootRef}>
-			<ArrowButton isOpen={isOpen} onClick={handleArrowButtonClick} />
+		<div ref={sidebarRef}>
+			<ArrowButton isOpen={isSidebarOpen} onClick={handleArrowButtonClick} />
 			<aside
 				className={clsx(styles.container, {
-					[styles.container_open]: isOpen,
+					[styles.container_open]: isSidebarOpen,
 				})}>
 				<form
 					className={styles.form}
